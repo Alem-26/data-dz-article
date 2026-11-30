@@ -3,201 +3,871 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>الحوكمة والتحول الرقمي: دور البيانات المفتوحة</title>
+    <title>Digital Governance & Open Data | الحوكمة الرقمية والبيانات المفتوحة</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary: #0284c7;
-            --dark: #0f172a;
-            --light-bg: #f8fafc;
-            --card-bg: #f1f5f9;
+            --bg-canvas: #090d16;
+            --bg-surface: #111827;
+            --bg-surface-elevated: #1a2436;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --accent: #10b981;
+            --accent-soft: rgba(16, 185, 129, 0.12);
+            --accent-border: rgba(16, 185, 129, 0.35);
+            --border-subtle: rgba(148, 163, 184, 0.14);
+            --font-ar: 'IBM Plex Sans Arabic', sans-serif;
+            --font-en: 'Plus Jakarta Sans', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+            --radius-lg: 16px;
+            --radius-md: 10px;
+            --transition: 0.25s ease;
         }
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.8;
-            color: #334155;
-            background-color: var(--light-bg);
+
+        [data-theme="light"] {
+            --bg-canvas: #f4f6f8;
+            --bg-surface: #ffffff;
+            --bg-surface-elevated: #f8fafc;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --accent: #059669;
+            --accent-soft: rgba(5, 150, 105, 0.09);
+            --accent-border: rgba(5, 150, 105, 0.3);
+            --border-subtle: rgba(15, 23, 42, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
             margin: 0;
-            padding: 30px 15px;
+            padding: 0;
         }
-        .container {
-            max-width: 850px;
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-canvas);
+            color: var(--text-primary);
+            font-family: var(--font-ar);
+            line-height: 1.85;
+            transition: background-color var(--transition), color var(--transition);
+            min-height: 100vh;
+        }
+
+        body[lang="en"] {
+            font-family: var(--font-en);
+            line-height: 1.75;
+        }
+
+        .progress-track {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: transparent;
+            z-index: 100;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: var(--accent);
+            transition: width 0.1s linear;
+        }
+
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: blur(12px);
+            background-color: color-mix(in srgb, var(--bg-canvas) 82%, transparent);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .topbar-inner {
+            max-width: 1080px;
             margin: 0 auto;
-            background: #ffffff;
-            padding: 45px;
-            border-radius: 16px;
-            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
         }
-        header {
-            border-bottom: 2px solid #e2e8f0;
-            padding-bottom: 25px;
-            margin-bottom: 35px;
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            letter-spacing: 0.2px;
         }
-        .badge {
-            display: inline-block;
-            background: #e0f2fe;
-            color: var(--primary);
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 0.85rem;
+
+        .brand-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 10px var(--accent);
+        }
+
+        .controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-control {
+            background: var(--bg-surface);
+            color: var(--text-primary);
+            border: 1px solid var(--border-subtle);
+            padding: 6px 12px;
+            border-radius: var(--radius-md);
+            font-family: inherit;
+            font-size: 0.82rem;
             font-weight: 600;
-            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all var(--transition);
         }
-        h1 {
-            color: var(--dark);
-            font-size: 1.8rem;
-            margin: 0 0 10px 0;
-            line-height: 1.4;
+
+        .btn-control:hover {
+            border-color: var(--accent-border);
+            background: var(--accent-soft);
         }
-        .meta {
-            color: #64748b;
-            font-size: 0.9rem;
+
+        .btn-control.active {
+            background: var(--accent);
+            color: #ffffff;
+            border-color: var(--accent);
         }
-        h2 {
-            color: var(--dark);
-            font-size: 1.3rem;
-            margin-top: 35px;
-            border-right: 4px solid var(--primary);
-            padding-right: 12px;
-        }
-        p {
-            margin-bottom: 18px;
-            text-align: justify;
-        }
-        /* Grid Elements instead of Images */
-        .stats-grid {
+
+        .layout {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 36px 20px 72px;
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 15px;
-            margin: 25px 0;
+            grid-template-columns: 240px 1fr;
+            gap: 36px;
+            align-items: start;
         }
-        .stat-card {
-            background: var(--card-bg);
-            padding: 20px;
-            border-radius: 10px;
-            text-align: center;
+
+        .toc {
+            position: sticky;
+            top: 78px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 18px;
         }
-        .stat-card .num {
-            font-size: 1.4rem;
-            font-weight: bold;
-            color: var(--primary);
+
+        .toc-title {
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .toc-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .toc-link {
+            display: block;
+            padding: 7px 10px;
+            border-radius: 8px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 500;
+            transition: all var(--transition);
+            border-inline-start: 2px solid transparent;
+        }
+
+        .toc-link:hover,
+        .toc-link.active {
+            color: var(--text-primary);
+            background: var(--accent-soft);
+            border-inline-start-color: var(--accent);
+        }
+
+        .article {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+        }
+
+        .article-header {
+            border-bottom: 1px solid var(--border-subtle);
+            padding-bottom: 24px;
+            margin-bottom: 32px;
+        }
+
+        .tag {
+            display: inline-block;
+            background: var(--accent-soft);
+            color: var(--accent);
+            border: 1px solid var(--accent-border);
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            margin-bottom: 14px;
+        }
+
+        h1 {
+            font-size: clamp(1.45rem, 3vw, 2.05rem);
+            line-height: 1.35;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+
+        .meta-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        section {
+            margin-bottom: 34px;
+            scroll-margin-top: 84px;
+        }
+
+        h2 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        h2::before {
+            content: "";
+            width: 6px;
+            height: 20px;
+            border-radius: 3px;
+            background: var(--accent);
+            flex-shrink: 0;
+        }
+
+        p {
+            color: var(--text-secondary);
+            margin-bottom: 14px;
+            font-size: 0.98rem;
+        }
+
+        p strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin: 22px 0;
+        }
+
+        .pillar-card {
+            background: var(--bg-surface-elevated);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 18px;
+            transition: border-color var(--transition), transform var(--transition);
+        }
+
+        .pillar-card:hover {
+            border-color: var(--accent-border);
+            transform: translateY(-2px);
+        }
+
+        .pillar-index {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            color: var(--accent);
+            font-weight: 500;
+            margin-bottom: 6px;
             display: block;
         }
-        .stat-card .label {
+
+        .pillar-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 6px;
+        }
+
+        .pillar-desc {
             font-size: 0.85rem;
-            color: #475569;
-        }
-        .code-block {
-            background: #1e293b;
-            color: #38bdf8;
-            padding: 18px;
-            border-radius: 8px;
-            font-family: monospace;
-            direction: ltr;
-            text-align: left;
-            font-size: 0.9rem;
-            overflow-x: auto;
-            margin: 20px 0;
-        }
-        .highlight-box {
-            background-color: #f0f9ff;
-            border: 1px solid #bae6fd;
-            padding: 20px;
-            border-radius: 8px;
-            margin: 25px 0;
-        }
-        ul {
-            padding-right: 20px;
+            color: var(--text-secondary);
+            line-height: 1.6;
             margin: 0;
         }
-        li {
-            margin-bottom: 10px;
+
+        .tabs-box {
+            background: var(--bg-surface-elevated);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            margin: 20px 0;
+            overflow: hidden;
         }
-        footer {
-            margin-top: 50px;
-            padding-top: 20px;
-            border-top: 1px solid #e2e8f0;
+
+        .tabs-header {
+            display: flex;
+            border-bottom: 1px solid var(--border-subtle);
+            background: var(--bg-surface);
+            overflow-x: auto;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            padding: 11px 16px;
+            font-family: inherit;
             font-size: 0.85rem;
-            color: #94a3b8;
-            text-align: center;
+            font-weight: 600;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            white-space: nowrap;
+            transition: all var(--transition);
+        }
+
+        .tab-btn:hover {
+            color: var(--text-primary);
+        }
+
+        .tab-btn.active {
+            color: var(--accent);
+            border-bottom-color: var(--accent);
+            background: var(--accent-soft);
+        }
+
+        .tab-panel {
+            display: none;
+            padding: 18px;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        .code-wrapper {
+            position: relative;
+            direction: ltr;
+            text-align: left;
+        }
+
+        pre {
+            background: #060911;
+            color: #e2e8f0;
+            padding: 16px;
+            border-radius: 8px;
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            line-height: 1.6;
+            overflow-x: auto;
+            border: 1px solid rgba(148, 163, 184, 0.12);
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(255, 255, 255, 0.08);
+            color: #cbd5e1;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            cursor: pointer;
+            transition: all var(--transition);
+        }
+
+        .copy-btn:hover {
+            background: var(--accent);
+            color: #fff;
+            border-color: var(--accent);
+        }
+
+        .checklist {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .checklist li {
+            position: relative;
+            padding-inline-start: 24px;
+            color: var(--text-secondary);
+            font-size: 0.94rem;
+        }
+
+        .checklist li::before {
+            content: "▪";
+            position: absolute;
+            inset-inline-start: 4px;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        .article-footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-subtle);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-size: 0.84rem;
+            color: var(--text-secondary);
+        }
+
+        @media (max-width: 860px) {
+            .layout {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                padding-top: 24px;
+            }
+
+            .toc {
+                position: static;
+            }
+
+            .toc-list {
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+
+            .article {
+                padding: 24px 20px;
+            }
+
+            .pillars-grid {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
-<body>
-
-<div class="container">
-    <header>
-        <span class="badge">الحوكمة والتحول الرقمي</span>
-        <h1>دور البيانات المفتوحة في تمكين الاقتصاد الرقمي وبناء أنظمة القرار</h1>
-        <div class="meta">تاريخ النشر: نوفمبر 2026 • قراءة تستغرق 3 دقائق</div>
-    </header>
-
-    <section>
-        <h2>1. التحول الرقمي والحوكمة: الرؤية والمفاهيم</h2>
-        <p>
-            يتجاوز <strong>التحول الرقمي (Digital Transformation)</strong> حدود المفهوم الضيق المتمثل في رقمنة المعاملات الورقية، ليشمل إعادة هندسة العمليات والمؤسسات بناءً على البيانات. في هذا السياق، تبرز <strong>الحوكمة الرقمية (Digital Governance)</strong> كإطار تنظيمي وأخلاقي يضمن إدارة الأصول الرقمية بكفاءة، وأمان، وشفافية عالية، مما يتيح التقرّب من المواطن والمؤسسات الاقتصادية.
-        </p>
-    </section>
-
-    <!-- البلوك البصري الأول: بطاقات الإحصاء والتوضيح -->
-    <div class="stats-grid">
-        <div class="stat-card">
-            <span class="num">الشفافية</span>
-            <span class="label">إتاحة الوصول المباشر للمعلومات الإحصائية</span>
-        </div>
-        <div class="stat-card">
-            <span class="num">الذكاء البرمجي</span>
-            <span class="label">توفير الواجهات البرمجية (REST APIs)</span>
-        </div>
-        <div class="stat-card">
-            <span class="num">دعم القرار</span>
-            <span class="label">الاعتماد على بيانات دقيقة ومحدثة</span>
-        </div>
+<body lang="ar">
+    <div class="progress-track">
+        <div class="progress-bar" id="progressBar"></div>
     </div>
 
-    <section>
-        <h2>2. البيانات المفتوحة (Open Data) كركيزة للحوكمة</h2>
-        <p>
-            تُعنى استراتيجيات البيانات المفتوحة بجعل مجموعات البيانات الحكومية أو المجتمعية متاحة للعامة بصيغ معيارية وقابلة للمعالجة الآلية (Machine-Readable Format). تكمن الأهمية الاستراتيجية لهذه البنية في:
-        </p>
-        <div class="highlight-box">
-            <ul>
-                <li><strong>ترشيد القرار المستند للبيانات (Data-Driven Decision Making):</strong> تقليل التخمين في دراسات الجدوى وتوجيه الاستثمارات.</li>
-                <li><strong>تمكين البحث العلمي والتقني:</strong> توفير بيئات تجريبية حقيقية للباحثين والمطورين لاختبار أنظمتهم.</li>
-                <li><strong>تحفيز الابتكار المفتوح:</strong> إتاحة الفرصة للمؤسسات الناشئة لبناء خدمات مبتكرة فوق البيانات المتاحة.</li>
-            </ul>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <div class="brand">
+                <span class="brand-dot"></span>
+                <span id="brandText">الحوكمة والبيانات المفتوحة</span>
+            </div>
+            <div class="controls">
+                <button class="btn-control active" id="langArBtn" type="button" onclick="setLanguage('ar')">العربية</button>
+                <button class="btn-control" id="langEnBtn" type="button" onclick="setLanguage('en')">English</button>
+                <button class="btn-control" id="themeBtn" type="button" onclick="toggleTheme()">Light</button>
+            </div>
         </div>
-    </section>
+    </header>
 
-    <section>
-        <h2>3. نموذج عملي محلي: منصة data-dz</h2>
-        <p>
-            تُعد منصة <strong>data-dz</strong> نموذجاً بارزاً للمبادرات التشاركية في الجزائر التي تهدف إلى جمع وتنظيم الإحصائيات والبيانات الجغرافية الخاصة بالولايات والبلديات. تتيح المنصة سحب البيانات عبر نقاط وصول برمجية تمكن التطبيقات من جلب المعلومات ديناميكياً:
-        </p>
+    <div class="layout">
+        <aside class="toc">
+            <div class="toc-title" id="tocTitle">محتويات المقال</div>
+            <nav class="toc-list" id="tocList"></nav>
+        </aside>
 
-        <!-- البلوك البصري الثاني: محاكاة أداة برمجية -->
-        <div class="code-block">
-            // Example: Accessing Open Datasets via REST API<br>
-            GET /api/v1/wilayas HTTP/1.1<br>
-            Host: api.data-dz.com<br>
-            Accept: application/json<br><br>
-            // Response status: 200 OK (Data ready for ingestion)
-        </div>
-        <p>
-            إن توفير مثل هذه البنيات التحتية يُسهم بشكل مباشر في دعم مشاريع التحول الرقمي الوطنية وتوفير المادة الخام التي تحتاجها خوارزميات تحليل البيانات والأنظمة السيبرانية الحديثة.
-        </p>
-    </section>
+        <main class="article">
+            <header class="article-header">
+                <span class="tag" id="articleTag">الحوكمة والتحول الرقمي</span>
+                <h1 id="articleTitle">الحوكمة والتحول الرقمي: دور البيانات المفتوحة في بناء أنظمة قرار موثوقة</h1>
+                <div class="meta-bar">
+                    <span id="metaDate">نوفمبر 2026</span>
+                    <span>•</span>
+                    <span id="metaReadTime">4 دقائق قراءة</span>
+                    <span>•</span>
+                    <span id="metaTopic">البيانات المفتوحة (Open Data)</span>
+                </div>
+            </header>
 
-    <section>
-        <h2>4. الخلاصة</h2>
-        <p>
-            إن النجاح في بناء اقتصاد رقمي متكامل يتطلب توازناً بين تطبيق معايير الحوكمة الصارمة وبين تشجيع ثقافة البيانات المفتوحة. إن استغلال هذه البيانات يمثل خطوة أساسية نحو رفع كفاءة الأنظمة وتقليل الفجوة الرقمية.
-        </p>
-    </section>
+            <div id="articleSections"></div>
 
-    <footer>
-        المقال صُمم كقراءة تحليلية في مقياس الحوكمة والتحول الرقمي.
-    </footer>
-</div>
+            <footer class="article-footer">
+                <span id="footerNote">ورقة تحليلية في إطار مقياس الحوكمة والتحول الرقمي.</span>
+                <span id="footerFormat">JSON • CSV • REST API</span>
+            </footer>
+        </main>
+    </div>
 
+    <script>
+        const CONTENT = {
+            ar: {
+                dir: "rtl",
+                brand: "الحوكمة والبيانات المفتوحة",
+                tocTitle: "محتويات المقال",
+                tag: "الحوكمة والتحول الرقمي",
+                title: "الحوكمة والتحول الرقمي: دور البيانات المفتوحة في بناء أنظمة قرار موثوقة",
+                date: "نوفمبر 2026",
+                readTime: "4 دقائق قراءة",
+                topic: "البيانات المفتوحة (Open Data)",
+                footerNote: "ورقة تحليلية في إطار مقياس الحوكمة والتحول الرقمي.",
+                footerFormat: "JSON • CSV • REST API",
+                themeToLight: "الوضع النهاري",
+                themeToDark: "الوضع الليلي",
+                copyLabel: "نسخ",
+                copiedLabel: "تم النسخ",
+                sections: [
+                    {
+                        id: "sec-governance",
+                        nav: "1. الإطار المفاهيمي",
+                        heading: "التحول الرقمي والحوكمة: ما بعد الرقمنة",
+                        paragraphs: [
+                            "لا يختزل <strong>التحول الرقمي (Digital Transformation)</strong> في تحويل الوثائق الورقية إلى ملفات إلكترونية، بل يمثل إعادة تصميم جذرية لكيفية توليد البيانات وتخزينها واستخدامها داخل المؤسسات والقطاعات العامة.",
+                            "تؤدي <strong>الحوكمة الرقمية (Digital Governance)</strong> هنا دور الضابط المؤسسي الذي يحدد المسؤوليات، جودة البيانات، معايير الوصول، وضمان الاتساق بين الأهداف الاستراتيجية والتنفيذ التقني."
+                        ],
+                        pillars: [
+                            { idx: "01", title: "الجودة والموثوقية", desc: "توحيد البنية والصيغ لتقليل التناقض وتضارب الأرقام بين المصادر." },
+                            { idx: "02", title: "الشفافية والمساءلة", desc: "وضوح آليات إتاحة المعلومات وتوثيق مصادرها وتحديثاتها." },
+                            { idx: "03", title: "قابلية التشغيل البيني", desc: "اعتماد صيغ قياسية وواجهات برمجية تسهل دمج البيانات في الأنظمة." }
+                        ]
+                    },
+                    {
+                        id: "sec-opendata",
+                        nav: "2. البيانات المفتوحة",
+                        heading: "البيانات المفتوحة كركيزة للحوكمة القائمة على الأدلة",
+                        paragraphs: [
+                            "تُعد <strong>البيانات المفتوحة (Open Data)</strong> امتداداً عملياً للحوكمة الرشيدة عندما تُتاح مجموعات البيانات المنظمة والقابلة للقراءة آلياً (Machine-Readable) أمام الباحثين والمطورين والجهات الفاعلة."
+                        ],
+                        bullets: [
+                            "<strong>اتخاذ القرار المبني على البيانات (Data-Driven Decisions):</strong> تقليل الاعتماد على التقديرات العشوائية في التخطيط وتقييم الأثر.",
+                            "<strong>تخفيض كلفة البحث والتحليل:</strong> توفير مجموعات بيانات أولية مهيكلة بدلاً من إعادة جمعها من الصفر.",
+                            "<strong>تحفيز القيمة المضافة:</strong> تمكين بناء تطبيقات تحليلية وخدمات رقمية تعتمد على معطيات واقعية."
+                        ]
+                    },
+                    {
+                        id: "sec-model",
+                        nav: "3. نموذج data-dz",
+                        heading: "قراءة في النموذج المحلي: منصة data-dz",
+                        paragraphs: [
+                            "على المستوى المحلي في الجزائر، تبرز منصة <strong>data-dz</strong> كمبادرة مجتمعية تركز على تنظيم وتجميع البيانات الجغرافية والإحصائية المرتبطة بالولايات والبلديات والقطاعات المختلفة في صيغ يسهل معالجتها برمجياً.",
+                            "وجود بوابات توفر بيانات مهيكلة عبر <strong>REST APIs</strong> وصيغ مثل <strong>JSON</strong> و<strong>CSV</strong> يوضح كيف يمكن للبيانات المفتوحة أن تختصر مرحلة إعداد البيانات وتمنح الباحثين والمطورين مادة أولية جاهزة للاختبار والتحليل."
+                        ],
+                        tabs: [
+                            {
+                                id: "tab-req",
+                                label: "طلب REST API",
+                                code: `GET /api/v1/wilayas HTTP/1.1\nHost: api.data-dz.com\nAccept: application/json`
+                            },
+                            {
+                                id: "tab-res",
+                                label: "بنية الاستجابة (JSON)",
+                                code: `{\n  "status": "success",\n  "country": "DZ",\n  "format": "machine-readable",\n  "sample": {\n    "code": "02",\n    "name": "Chlef"\n  }\n}`
+                            },
+                            {
+                                id: "tab-gov",
+                                label: "ربط الحوكمة",
+                                code: `Governance Layer:\n  - Standard Schema & Metadata\n  - Controlled & Documented Access\n  - Auditable Data Lifecycle`
+                            }
+                        ]
+                    },
+                    {
+                        id: "sec-conclusion",
+                        nav: "4. الخلاصة",
+                        heading: "تكامل الحوكمة مع إتاحة البيانات",
+                        paragraphs: [
+                            "لا تحقق البيانات المفتوحة أثرها الكامل بمعزل عن الحوكمة؛ فإتاحة البيانات دون معايير جودة وتوثيق قد تنتج ضجيجاً معلوماتياً، بينما تمنح الحوكمة الواضحة هذه البيانات قيمة تشغيلية وبحثية مستدامة."
+                        ]
+                    }
+                ]
+            },
+            en: {
+                dir: "ltr",
+                brand: "Governance & Open Data",
+                tocTitle: "On This Page",
+                tag: "Digital Governance & Transformation",
+                title: "Digital Governance and Transformation: The Role of Open Data in Evidence-Based Systems",
+                date: "November 2026",
+                readTime: "4 min read",
+                topic: "Open Data",
+                footerNote: "Analytical reading note prepared for Digital Governance & Transformation.",
+                footerFormat: "JSON • CSV • REST API",
+                themeToLight: "Light Mode",
+                themeToDark: "Dark Mode",
+                copyLabel: "Copy",
+                copiedLabel: "Copied",
+                sections: [
+                    {
+                        id: "sec-governance",
+                        nav: "1. Conceptual Frame",
+                        heading: "Digital Transformation and Governance Beyond Digitization",
+                        paragraphs: [
+                            "<strong>Digital Transformation</strong> goes far beyond scanning paper records into digital files; it reshapes how organizations and public sectors generate, structure, and operationalize information.",
+                            "<strong>Digital Governance</strong> provides the institutional guardrails that define data ownership, quality standards, access rules, and alignment between strategic goals and technical execution."
+                        ],
+                        pillars: [
+                            { idx: "01", title: "Quality & Reliability", desc: "Consistent schemas and formats that reduce contradictions across sources." },
+                            { idx: "02", title: "Transparency & Traceability", desc: "Clear provenance, documentation, and update visibility for datasets." },
+                            { idx: "03", title: "Interoperability", desc: "Standardized structures and APIs that allow smooth system integration." }
+                        ]
+                    },
+                    {
+                        id: "sec-opendata",
+                        nav: "2. Open Data Role",
+                        heading: "Open Data as a Foundation for Evidence-Based Decisions",
+                        paragraphs: [
+                            "<strong>Open Data</strong> translates governance principles into practice when structured, machine-readable datasets are made accessible to researchers, builders, and institutions."
+                        ],
+                        bullets: [
+                            "<strong>Data-Driven Decision Making:</strong> Reducing reliance on guesswork when evaluating needs and allocating resources.",
+                            "<strong>Lower Collection Overhead:</strong> Providing structured baseline datasets instead of rebuilding collections from scratch.",
+                            "<strong>Practical Innovation:</strong> Enabling analytical tools and services grounded in real-world distributions."
+                        ]
+                    },
+                    {
+                        id: "sec-model",
+                        nav: "3. data-dz Case",
+                        heading: "Looking at a Local Initiative: The data-dz Platform",
+                        paragraphs: [
+                            "In the Algerian context, <strong>data-dz</strong> stands out as a community-driven initiative organizing administrative, geographic, and sectoral datasets into developer-friendly formats.",
+                            "Having structured endpoints delivering <strong>JSON</strong> and <strong>CSV</strong> illustrates how open data portals can streamline data ingestion and provide a practical starting point for analysis and experimentation."
+                        ],
+                        tabs: [
+                            {
+                                id: "tab-req",
+                                label: "REST Request",
+                                code: `GET /api/v1/wilayas HTTP/1.1\nHost: api.data-dz.com\nAccept: application/json`
+                            },
+                            {
+                                id: "tab-res",
+                                label: "JSON Structure",
+                                code: `{\n  "status": "success",\n  "country": "DZ",\n  "format": "machine-readable",\n  "sample": {\n    "code": "02",\n    "name": "Chlef"\n  }\n}`
+                            },
+                            {
+                                id: "tab-gov",
+                                label: "Governance Lens",
+                                code: `Governance Layer:\n  - Standard Schema & Metadata\n  - Controlled & Documented Access\n  - Auditable Data Lifecycle`
+                            }
+                        ]
+                    },
+                    {
+                        id: "sec-conclusion",
+                        nav: "4. Takeaway",
+                        heading: "Aligning Governance with Data Accessibility",
+                        paragraphs: [
+                            "Open data reaches its real potential when paired with sound governance: raw openness without metadata and quality standards creates noise, whereas structured governance turns data into a durable asset."
+                        ]
+                    }
+                ]
+            }
+        };
+
+        let currentLang = "ar";
+        let currentTheme = "dark";
+        let activeTabId = "tab-req";
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            const data = CONTENT[lang];
+
+            document.documentElement.lang = lang;
+            document.documentElement.dir = data.dir;
+            document.body.setAttribute("lang", lang);
+
+            document.getElementById("langArBtn").classList.toggle("active", lang === "ar");
+            document.getElementById("langEnBtn").classList.toggle("active", lang === "en");
+
+            document.getElementById("brandText").textContent = data.brand;
+            document.getElementById("tocTitle").textContent = data.tocTitle;
+            document.getElementById("articleTag").textContent = data.tag;
+            document.getElementById("articleTitle").textContent = data.title;
+            document.getElementById("metaDate").textContent = data.date;
+            document.getElementById("metaReadTime").textContent = data.readTime;
+            document.getElementById("metaTopic").textContent = data.topic;
+            document.getElementById("footerNote").textContent = data.footerNote;
+            document.getElementById("footerFormat").textContent = data.footerFormat;
+
+            updateThemeButtonLabel();
+            renderTOC(data.sections);
+            renderSections(data);
+            observeSections();
+        }
+
+        function toggleTheme() {
+            currentTheme = currentTheme === "dark" ? "light" : "dark";
+            if (currentTheme === "light") {
+                document.documentElement.setAttribute("data-theme", "light");
+            } else {
+                document.documentElement.removeAttribute("data-theme");
+            }
+            updateThemeButtonLabel();
+        }
+
+        function updateThemeButtonLabel() {
+            const data = CONTENT[currentLang];
+            const btn = document.getElementById("themeBtn");
+            btn.textContent = currentTheme === "dark" ? data.themeToLight : data.themeToDark;
+        }
+
+        function renderTOC(sections) {
+            const tocList = document.getElementById("tocList");
+            tocList.innerHTML = "";
+            sections.forEach((sec, index) => {
+                const link = document.createElement("a");
+                link.href = `#${sec.id}`;
+                link.className = `toc-link ${index === 0 ? "active" : ""}`;
+                link.dataset.target = sec.id;
+                link.textContent = sec.nav;
+                tocList.appendChild(link);
+            });
+        }
+
+        function renderSections(data) {
+            const container = document.getElementById("articleSections");
+            container.innerHTML = "";
+
+            data.sections.forEach((sec) => {
+                const sectionEl = document.createElement("section");
+                sectionEl.id = sec.id;
+
+                const h2 = document.createElement("h2");
+                h2.textContent = sec.heading;
+                sectionEl.appendChild(h2);
+
+                if (sec.paragraphs) {
+                    sec.paragraphs.forEach((pText) => {
+                        const p = document.createElement("p");
+                        p.innerHTML = pText;
+                        sectionEl.appendChild(p);
+                    });
+                }
+
+                if (sec.pillars) {
+                    const grid = document.createElement("div");
+                    grid.className = "pillars-grid";
+                    sec.pillars.forEach((item) => {
+                        const card = document.createElement("div");
+                        card.className = "pillar-card";
+                        card.innerHTML = `
+                            <span class="pillar-index">${item.idx}</span>
+                            <div class="pillar-title">${item.title}</div>
+                            <p class="pillar-desc">${item.desc}</p>
+                        `;
+                        grid.appendChild(card);
+                    });
+                    sectionEl.appendChild(grid);
+                }
+
+                if (sec.bullets) {
+                    const ul = document.createElement("ul");
+                    ul.className = "checklist";
+                    sec.bullets.forEach((bText) => {
+                        const li = document.createElement("li");
+                        li.innerHTML = bText;
+                        ul.appendChild(li);
+                    });
+                    sectionEl.appendChild(ul);
+                }
+
+                if (sec.tabs) {
+                    const tabsBox = document.createElement("div");
+                    tabsBox.className = "tabs-box";
+
+                    const tabsHeader = document.createElement("div");
+                    tabsHeader.className = "tabs-header";
+
+                    const panelsContainer = document.createElement("div");
+
+                    sec.tabs.forEach((tab) => {
+                        const isActive = tab.id === activeTabId;
+
+                        const btn = document.createElement("button");
+                        btn.type = "button";
+                        btn.className = `tab-btn ${isActive ? "active" : ""}`;
+                        btn.textContent = tab.label;
+                        btn.onclick = () => {
+                            activeTabId = tab.id;
+                            renderSections(CONTENT[currentLang]);
+                        };
+                        tabsHeader.appendChild(btn);
+
+                        const panel = document.createElement("div");
+                        panel.className = `tab-panel ${isActive ? "active" : ""}`;
+
+                        const wrapper = document.createElement("div");
+                        wrapper.className = "code-wrapper";
+
+                        const pre = document.createElement("pre");
+                        pre.textContent = tab.code;
+
+                        const copyBtn = document.createElement("button");
+                        copyBtn.type = "button";
+                        copyBtn.className = "copy-btn";
+                        copyBtn.textContent = data.copyLabel;
+                        copyBtn.onclick = () => {
+                            navigator.clipboard.writeText(tab.code);
+                            copyBtn.textContent = data.copiedLabel;
+                            setTimeout(() => {
+                                copyBtn.textContent = CONTENT[currentLang].copyLabel;
+                            }, 1500);
+                        };
+
+                        wrapper.appendChild(pre);
+                        wrapper.appendChild(copyBtn);
+                        panel.appendChild(wrapper);
+                        panelsContainer.appendChild(panel);
+                    });
+
+                    tabsBox.appendChild(tabsHeader);
+                    tabsBox.appendChild(panelsContainer);
+                    sectionEl.appendChild(tabsBox);
+                }
+
+                container.appendChild(sectionEl);
+            });
+        }
+
+        function updateScrollProgress() {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+            document.getElementById("progressBar").style.width = `${progress}%`;
+        }
+
+        function observeSections() {
+            const links = document.querySelectorAll(".toc-link");
+            const sections = document.querySelectorAll("main section");
+
+            const observer = new IntersectionObserver(
+                (entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            const id = entry.target.getAttribute("id");
+                            links.forEach((l) => l.classList.toggle("active", l.dataset.target === id));
+                        }
+                    });
+                },
+                { rootMargin: "-20% 0px -65% 0px" }
+            );
+
+            sections.forEach((sec) => observer.observe(sec));
+        }
+
+        window.addEventListener("scroll", updateScrollProgress, { passive: true });
+        setLanguage("ar");
+    </script>
 </body>
 </html>
